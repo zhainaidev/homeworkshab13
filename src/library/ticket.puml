@@ -1,0 +1,11 @@
+@startuml
+[*] --> Idle
+
+Idle --> WaitingForMoney : selectTicket()
+WaitingForMoney --> MoneyReceived : insertMoney()
+MoneyReceived --> TicketDispensed : dispenseTicket()
+WaitingForMoney --> TransactionCanceled : cancelTransaction()
+MoneyReceived --> TransactionCanceled : cancelTransaction()
+TicketDispensed --> [*]
+TransactionCanceled --> Idle : selectTicket()
+@enduml

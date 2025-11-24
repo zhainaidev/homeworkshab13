@@ -1,0 +1,25 @@
+@startuml
+actor Reader
+actor Librarian
+actor Admin
+
+Reader --> (Register)
+Reader --> (View/Search Books)
+Reader --> (Book a Book)
+Reader --> (Cancel Booking)
+Reader --> (View Booking History)
+
+Librarian --|> Reader
+Librarian --> (Add/Remove Books)
+Librarian --> (Manage Loans)
+Librarian --> (View Active Bookings)
+Librarian --> (Manage Catalog)
+
+Admin --|> Librarian
+Admin --> (Manage Branches)
+Admin --> (Manage Users)
+Admin --> (View Analytics)
+
+(Register) <|-- (Book a Book) : includes
+(View/Search Books) <|-- (Book a Book) : includes
+@enduml
